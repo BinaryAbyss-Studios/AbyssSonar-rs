@@ -13,8 +13,34 @@ fn is_root() -> bool {
 
 #[cfg(windows)]
 fn is_root() -> bool {
-    true
+    iselevated::iselevated()
 }
+#[cfg(windows)]
+pub fn enable_ansi() {
+    use std::ffi::c_void;
+
+    const STD_OUTPUT_HANDLE: u32 = -11i32 as u32;
+    const ENABLE_VIRTUAL_TERMINAL_PROCESSING: u32 = 0x0004;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetStdHandle(n: u32) -> *mut c_void;
+        fn GetConsoleMode(handle: *mut c_void, mode: *mut u32) -> i32;
+        fn SetConsoleMode(handle: *mut c_void, mode: u32) -> i32;
+    }
+
+    unsafe {
+        let handle = GetStdHandle(STD_OUTPUT_HANDLE);
+        let mut mode = 0u32;
+        if GetConsoleMode(handle, &mut mode) != 0 {
+            SetConsoleMode(handle, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+        }
+    }
+}
+
+#[cfg(not(windows))]
+pub fn enable_ansi() {}
+
 fn main() {
     ctrlc::set_handler(|| {
         if state::IN_TOOL.load(Ordering::SeqCst) {
@@ -25,7 +51,7 @@ fn main() {
         }
     })
     .expect("Failed to set Ctrl+C handler");
-
+    enable_ansi();
     ui::clear_screen();
     ui::default_welcome();
     loop{
