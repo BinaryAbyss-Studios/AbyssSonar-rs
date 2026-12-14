@@ -1,0 +1,15 @@
+[package]
+name = "NetVitals-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.46"
+ctrlc = "3.5.4"
+etherparse = "0.21.1"
+gethostname = "1.1.0"
+libc = "0.2.191"
+pcap = "2.5.0"
+reqwest = { version = "0.13.5", features = ["blocking", "json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"

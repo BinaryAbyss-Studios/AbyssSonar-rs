@@ -1,0 +1,155 @@
+use std::io::{self, Write};
+use std::sync::atomic::{Ordering};
+use std::path::Path;
+
+mod ui;
+mod tools;
+mod state;
+
+fn is_root() -> bool {
+    unsafe { libc::geteuid() == 0 }
+}
+
+fn main() {
+    ctrlc::set_handler(|| {
+        if state::IN_TOOL.load(Ordering::SeqCst) {
+            state::STOP.store(true, Ordering::SeqCst);   // a tool is running: tell it to stop
+        } else {
+            println!("\n{} {}", ui::log("INFO") ,"KeyboardInterrupt!");              // at the menu: really exit
+            std::process::exit(0);
+        }
+    })
+    .expect("Failed to set Ctrl+C handler");
+
+    ui::clear_screen();
+    ui::default_welcome();
+    loop{
+        print!("CommandLine~$ ");
+        io::stdout().flush().expect("Failed to flush.");
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).expect("Failed to read.");
+        let input = input.trim().to_lowercase();
+
+        match input.as_str(){
+            "" => println!("{} {}", ui::log("INFO") ,"Cannot enter air."),
+            "1" => {
+                print!("IP~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut ip = String::new();
+                io::stdin().read_line(&mut ip).expect("Failed to read");
+                let ip = ip.trim();
+                if !ip.is_empty(){
+                    tools::iplookup::getdata(ip);
+                } else {
+                    println!("{} {}", ui::log("INFO") ,"Cannot enter air.")
+                }
+            }
+            "2" => {
+                print!("URL~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut domain = String::new();
+                io::stdin().read_line(&mut domain).expect("Failed to read");
+                let domain = domain.trim();
+                if !domain.is_empty(){
+                    let resolved_domain = tools::urllookup::resolve_domain(domain);
+                    tools::iplookup::getdata(&resolved_domain.to_string());
+                }
+                else{
+                    println!("{} {}", ui::log("INFO") ,"Cannot enter empty url.")
+                }
+            }
+            "3" => {
+                print!("ID~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut id = String::new();
+                io::stdin().read_line(&mut id).expect("Failed to read");
+                let id = id.trim();
+                if !id.is_empty(){
+                    println!("for Authorization reasons , discord requires a bot token to Authorize.");
+                    print!("TOKEN~# ");
+                    io::stdout().flush().expect("Failed to flush");
+                    let mut token = String::new();
+                    io::stdin().read_line(&mut token).expect("Failed to read");
+                    let token = token.trim();
+                    if !token.is_empty(){
+                        tools::discordidlookup::get_user(id, token);
+                    }
+                    else {
+                        println!("{} {}", ui::log("INFO") ,"Cannot enter empty token.");
+                    }
+                } 
+                else{
+                    println!("{} {}", ui::log("INFO") ,"Cannot enter empty id.");
+                }
+            }
+            "4" => {
+                print!("Domain/Url~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut domain = String::new();
+                io::stdin().read_line(&mut domain).expect("Failed to read");
+                let domain = domain.trim();
+                if !domain.is_empty(){
+                    tools::whoislookup::get_domain(domain);
+                }
+                else{
+                    println!("{} Cannot enter empty domain.", ui::log("INFO"));
+                }
+            }
+            "5" => {
+                print!("Domain/Url~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut domain = String::new();
+                io::stdin().read_line(&mut domain).expect("Failed to read");
+                let domain = domain.trim();
+                if !domain.is_empty(){
+                    print!("wordlist path/[enter for default built-in wordlist]~# ");
+                    io::stdout().flush().expect("Failed to flush");
+                    let mut path = String::new();
+                    io::stdin().read_line(&mut path).expect("Failed to read");
+                    let path = path.trim();
+
+                    if !path.is_empty(){
+                        match Path::new(path).try_exists(){
+                            Ok(true) => {
+                                println!("Found wordlist.");
+                                tools::subdomainenumerator::load_domains(domain, path);
+                            },
+                            Ok(false) => println!("Dosen't Exist."),
+                            Err(e) => println!("Could'nt check: {}", e),
+                        }
+                    }
+                    else{
+                        tools::subdomainenumerator::load_domains(domain, "");
+                    }
+
+                }
+                else{
+                    println!("{} {}", ui::log("INFO") ,"Cannot enter empty domain."); // the "{} {}", ui::log("INFO") are for the UI theme and log coloring.
+                }
+            }
+            "6" => {
+                if is_root() == false {
+                    println!("{} {}", ui::log("WARN") ,"This tool need root privligies.");
+                    continue;
+                }
+                println!("{} {}", ui::log("INFO") ,"Starting Sniffing.");
+                tools::sniffer::view_packets();
+            }
+            "quit" => {
+                println!("{} {}", ui::log("INFO"),"Bye.");
+                break;
+            }
+            "exit" => {
+                println!("{} {}", ui::log("INFO"),"Bye.");
+                break;
+            }
+            "menu" => {
+                ui::default_welcome();
+            }
+            "+options" => {
+                ui::more_options();
+            }
+                _ => println!("{} {}", ui::log("FAILED"),"Invalid Input."),
+        }
+    }
+}

@@ -1,0 +1,11 @@
+╭─────────────────╮          ╭──────────────────╮           ╭───────────────────╮
+|Network Discovery| -- </> --| Network Analysis | -- </> -- | Network Utilities |   
+╰─────────────────╯          ╰──────────────────╯           ╰───────────────────╯
+[1] ip lookup
+[2] url lookup
+[3] discord id lookup
+[4] whois lookup
+[5] Subdomain Enumerator
+[6] sniffer
+                        [1;33mby: BinaryAbyss Studios, LLC[0m
+                [1;31mquit[0m: Exit  [1;31mmenu[0m: Reprint menu [1;31m+options[0m: more options
