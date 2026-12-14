@@ -20,7 +20,7 @@ pub fn log(content: &str)-> String{
     return format!("[1;31m[ {} ][0m", content).to_string();
 }
 pub fn default_welcome(){
-    let banner: &str = include_str!("assets/banner.txt");
+    let banner = include_str!("assets/banner.txt").replace("\r\n", "\n");
     let menu: &str = include_str!("assets/menu.txt");   
 
     println!("{banner}\x1b[0m");
