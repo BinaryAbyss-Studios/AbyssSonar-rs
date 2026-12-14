@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="banner.png" alt="NetVitals banner" width="100%">
+<img src="banner.png" alt="NetVitals banner" width="70%">
 
 # NetVitals
 
