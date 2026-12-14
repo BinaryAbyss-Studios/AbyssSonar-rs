@@ -6,10 +6,15 @@ mod ui;
 mod tools;
 mod state;
 
+#[cfg(unix)]
 fn is_root() -> bool {
     unsafe { libc::geteuid() == 0 }
 }
 
+#[cfg(windows)]
+fn is_root() -> bool {
+    true
+}
 fn main() {
     ctrlc::set_handler(|| {
         if state::IN_TOOL.load(Ordering::SeqCst) {
