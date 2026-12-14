@@ -13,7 +13,7 @@ fn is_root() -> bool {
 
 #[cfg(windows)]
 fn is_root() -> bool {
-    is_elevated::iselevated()
+    is_elevated::is_elevated()
 }
 #[cfg(windows)]
 pub fn enable_ansi() {
