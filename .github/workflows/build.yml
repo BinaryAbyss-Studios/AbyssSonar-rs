@@ -32,6 +32,8 @@ jobs:
         with:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
+      - with: 
+          key: ${{ matrix.os }}-${{ matrix.target }}
       - run: cargo build --release --target ${{ matrix.target }}
 
       - uses: actions/upload-artifact@v4
