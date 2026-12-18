@@ -5,6 +5,7 @@ use std::path::Path;
 mod ui;
 mod tools;
 mod state;
+mod universal_checker;
 
 #[cfg(unix)]
 fn is_root() -> bool {
@@ -53,6 +54,7 @@ fn main() {
     .expect("Failed to set Ctrl+C handler");
     enable_ansi();
     ui::clear_screen();
+    universal_checker::check();
     ui::default_welcome();
     loop{
         print!("CommandLine~$ ");
@@ -165,6 +167,12 @@ fn main() {
                 }
                 println!("{} {}", ui::log("INFO") ,"Starting Sniffing.");
                 tools::sniffer::view_packets();
+            }
+            "7" => {
+                tools::passwordgenerator::main();
+            }
+            "8" => {
+                tools::hotspot::main();
             }
             "quit" => {
                 println!("{} {}", ui::log("INFO"),"Bye.");

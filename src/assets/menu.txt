@@ -1,8 +1,8 @@
 ╭─────────────────╮          ╭──────────────────╮           ╭───────────────────╮
 |Network Discovery| -- </> --| Network Analysis | -- </> -- | Network Utilities |   
 ╰─────────────────╯          ╰──────────────────╯           ╰───────────────────╯
-[1] ip lookup
-[2] url lookup
+[1] ip lookup                                                 [7] Passowrd Generator
+[2] url lookup                                                [8] Hotspot
 [3] discord id lookup
 [4] whois lookup
 [5] Subdomain Enumerator

@@ -1,6 +1,6 @@
 [package]
 name = "NetVitals-rs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
 [dependencies]
@@ -12,6 +12,7 @@ libc = "0.2.191"
 reqwest = { version = "0.13.5", features = ["blocking", "json"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+which = "8.0.7"
 
 [target.'cfg(windows)'.dependencies]
 socket2 = "0.6"
