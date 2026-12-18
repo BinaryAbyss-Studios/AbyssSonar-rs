@@ -25,15 +25,21 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 ---
 # Features
 ## Network Discovery 🔍
-| #   | Tool                     | What it does                                                                  |
-| --- | ------------------------ | ----------------------------------------------------------------------------- |
-| 1   | **IP Lookup**            | Look up details about an IP address, such as location and network owner.      |
-| 2   | **URL Lookup**           | Inspect a URL and gather information about the host behind it.                |
-| 3   | **Discord ID Lookup**    | Resolve a Discord ID to its publicly available account information.           |
-| 4   | **Whois Lookup**         | Fetch website information and data from publicly databases                    |
-| 5   | **Subdomain Enumerator** | Discover subdomains for a target domain.                                      |
-| 6   | **Sniffer**              | Capture and inspect network traffic on your machine.                          |
+| Tool                     | What it does                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| **IP Lookup**            | Look up details about an IP address, such as location and network owner.      |
+| **URL Lookup**           | Inspect a URL and gather information about the host behind it.                |
+| **Discord ID Lookup**    | Resolve a Discord ID to its publicly available account information.           |
+| **Whois Lookup**         | Fetch website information and data from publicly databases                    |
+| **Subdomain Enumerator** | Discover subdomains for a target domain.                                      |
+| **Sniffer**              | Capture and inspect network traffic on your machine.                          |
 
+
+## Network Utilities 🧰
+| Tool                      | What it does                                                          |
+| ------------------------- | --------------------------------------------------------------------- |
+| **Password generator**    | Generate password wordlists and combinations of your desire.          |
+| **HotSpot**               | Manage & create hotspots using network adapters.                      |
 ---
 
 ## Installation
