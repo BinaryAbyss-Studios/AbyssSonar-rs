@@ -169,9 +169,12 @@ fn main() {
                 tools::sniffer::view_packets();
             }
             "7" => {
+                tools::port_sccanner::main();
+            } 
+            "8" => {
                 tools::passwordgenerator::main();
             }
-            "8" => {
+            "9" => {
                 tools::hotspot::main();
             }
             "quit" => {

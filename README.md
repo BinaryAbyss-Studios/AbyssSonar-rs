@@ -33,6 +33,7 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 | **Whois Lookup**         | Fetch website information and data from publicly databases                    |
 | **Subdomain Enumerator** | Discover subdomains for a target domain.                                      |
 | **Sniffer**              | Capture and inspect network traffic on your machine.                          |
+| **Port scanner**         | Scan & Sees the target ports and searches for a open one,                     |
 
 
 ## Network Utilities 🧰

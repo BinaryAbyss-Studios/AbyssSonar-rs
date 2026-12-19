@@ -50,7 +50,7 @@ fn describe_ip(data: &[u8]) -> Option<String> {
 
 // ---------------------------------------------------------------------------
 // Linux: AF_PACKET raw socket (built into the kernel, no libpcap needed)
-// Needs root, or:  sudo setcap cap_net_raw+ep ./NetVitals-rs
+// Needs root
 // ---------------------------------------------------------------------------
 #[cfg(target_os = "linux")]
 fn capture() -> Result<(), String> {
