@@ -4,8 +4,10 @@ name: Build
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
-    tags: ["v*"]
+    branches:
+      - "**"
+    tags:
+      - "v*"
   pull_request:
 
 jobs:
