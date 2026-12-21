@@ -9,7 +9,7 @@ use crate::ui::log;
 
 const TIMEOUT_MS: u64 = 500;
 
-fn is_open(addr: SocketAddr) -> bool {
+pub fn is_open(addr: SocketAddr) -> bool {
     TcpStream::connect_timeout(&addr, Duration::from_millis(TIMEOUT_MS)).is_ok()
 }
 

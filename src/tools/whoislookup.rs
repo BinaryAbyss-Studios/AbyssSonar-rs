@@ -216,7 +216,6 @@ fn show_list(label: &str, values: &[String]) {
     }
 }
 
-/// Call this from anywhere: `run("example.com");`
 pub fn get_domain(domain: &str) {
     match whois_lookup(domain) {
         Ok(info) => {

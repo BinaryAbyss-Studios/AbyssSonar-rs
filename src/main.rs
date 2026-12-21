@@ -78,7 +78,7 @@ fn main() {
                 }
             }
             "2" => {
-                print!("URL~# ");
+                print!("URL(e.g , github.com)~# ");
                 io::stdout().flush().expect("Failed to flush");
                 let mut domain = String::new();
                 io::stdin().read_line(&mut domain).expect("Failed to read");
@@ -172,9 +172,12 @@ fn main() {
                 tools::port_sccanner::main();
             } 
             "8" => {
-                tools::passwordgenerator::main();
+                tools::ip_intelligence::main();
             }
             "9" => {
+                tools::passwordgenerator::main();
+            }
+            "10" => {
                 tools::hotspot::main();
             }
             "quit" => {

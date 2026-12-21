@@ -1,13 +1,14 @@
 ╭─────────────────╮          ╭──────────────────╮           ╭───────────────────╮
 |Network Discovery| -- </> --| Network Analysis | -- </> -- | Network Utilities |   
 ╰─────────────────╯          ╰──────────────────╯           ╰───────────────────╯
-[1] ip lookup                                                 [8] Passowrd Generator
-[2] url lookup                                                [9] Hotspot
+[1] ip lookup                                                 [9] Passowrd Generator
+[2] url lookup                                                [10] Hotspot
 [3] discord id lookup
 [4] whois lookup
 [5] Subdomain Enumerator
 [6] sniffer
 [7] Port scanner
+[1;33m[8][0m ip intelligence
 
-                        [1;33mby: BinaryAbyss Studios, LLC[0m
+                          [1;33mby: BinaryAbyss Studios, LLC[0m
                 [1;31mquit[0m: Exit  [1;31mmenu[0m: Reprint menu [1;31m+options[0m: more options

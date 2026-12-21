@@ -6,7 +6,7 @@ use std::thread;
 use std::time::Duration;
 
 use crate::ui::log;
-const DEFAULT_DOMAINS: &[&str] = &["www", "mail", "remote", "blog", "webmail", "server", "ns1", "ns2", 
+pub const DEFAULT_DOMAINS: &[&str] = &["www", "mail", "remote", "blog", "webmail", "server", "ns1", "ns2", 
     "smtp", "vpn", "secure", "test", "dev", "api", "admin", "shop", 
     "cloud", "app", "staging", "ftp", "portal", "mysql", "m", "support", 
     "beta", "hosting", "vps", "email", "status", "cdn", "crm", "static", 

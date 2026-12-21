@@ -34,7 +34,7 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 | **Subdomain Enumerator** | Discover subdomains for a target domain.                                      |
 | **Sniffer**              | Capture and inspect network traffic on your machine.                          |
 | **Port scanner**         | Scan & Sees the target ports and searches for a open one,                     |
-
+| **IP intelligence**      | all on one osint tool are used to identify ip/domains/url and dig through them|
 
 ## Network Utilities 🧰
 | Tool                      | What it does                                                          |

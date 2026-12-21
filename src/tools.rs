@@ -7,3 +7,4 @@ pub mod whoislookup;
 pub mod port_sccanner;
 pub mod passwordgenerator;
 pub mod hotspot;
+pub mod ip_intelligence;
