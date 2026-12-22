@@ -5,7 +5,7 @@ use serde_json::Value;
 pub fn getdata(ip: &str){
     let gateway = format!("https://ipinfo.io/{ip}/json");
     let host = gethostname().to_string_lossy().to_string();
-    let useragent = format!("NetVitals/{} ({host})", env!("CARGO_PKG_VERSION"));
+    let useragent = format!("AbyssSonar/{} ({host})", env!("CARGO_PKG_VERSION"));
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(5))
         .user_agent(useragent)

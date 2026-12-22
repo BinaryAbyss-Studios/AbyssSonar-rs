@@ -10,4 +10,5 @@ pub fn check(){
             println!("{} nmcli binary does not exist.", log("WARN"))
         }
     }
+    println!();
 }

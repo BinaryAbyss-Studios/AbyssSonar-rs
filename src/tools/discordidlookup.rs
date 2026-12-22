@@ -6,7 +6,7 @@ use crate::ui::log;
 pub fn get_user(id: &str, token: &str){
     let gateway = format!("https://discord.com/api/v10/users/{id}") ;
     let host = gethostname().to_string_lossy().to_string();
-    let useragent = format!("NetVitals/{} ({host})", env!("CARGO_PKG_VERSION"));
+    let useragent = format!("AbyssSonar/{} ({host})", env!("CARGO_PKG_VERSION"));
     let client = reqwest::blocking::Client::builder()
         .timeout(Duration::from_secs(5))
         .user_agent(useragent)

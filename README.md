@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="banner.png" alt="NetVitals banner" width="70%">
+<img src="banner.png" alt="AbyssSonar banner" width="70%">
 
-# NetVitals
+# AbyssSonar
 
 **A fast, lightweight network discovery toolkit for your terminal, written in Rust.**
 
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?logo=rust&labelColor=101418)](https://www.rust-lang.org/)
-[![Release](https://img.shields.io/badge/release-0.4.0-96f1f1?labelColor=101418&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/releases)
-[![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-8A2BE2)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/releases)
+[![Release](https://img.shields.io/badge/release-0.4.0-96f1f1?labelColor=101418&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/releases)
+[![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-8A2BE2)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
 [![Discord](https://img.shields.io/badge/discord_server-96f1f1?labelColor=101418&logo=discord&logoColor=white)](https://discord.gg/A2HGSGVhey)
-[![Last Commit](https://img.shields.io/github/last-commit/BinaryAbyss-Studios/NetVitals-CLI?label=last%20commit&labelColor=101418&color=9ccbfb&logo=git&logoColor=white)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/commits/main)
-[![Repo Size](https://img.shields.io/github/repo-size/BinaryAbyss-Studios/NetVitals-CLI?label=repo%20size&labelColor=101418&color=d3bfe6&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI)
+[![Last Commit](https://img.shields.io/github/last-commit/BinaryAbyss-Studios/AbyssSonar-rs?label=last%20commit&labelColor=101418&color=9ccbfb&logo=git&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/commits/main)
+[![Repo Size](https://img.shields.io/github/repo-size/BinaryAbyss-Studios/AbyssSonar-rs?label=repo%20size&labelColor=101418&color=d3bfe6&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ## Overview
 
-NetVitals bundles everyday reconnaissance and diagnostics tools into a single binary with a simple interactive menu. No juggling scripts, no heavy dependencies: pick a tool, enter a target, get results.
+AbyssSonar bundles everyday reconnaissance and diagnostics tools into a single binary with a simple interactive menu. No juggling scripts, no heavy dependencies: pick a tool, enter a target, get results.
 
 ---
 # Features
@@ -47,19 +47,19 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 
 ### Prebuilt binaries
 
-Download the latest binary for your platform from the [Releases](https://github.com/BinaryAbyss-Studios/NetVitals-rs/releases) page.
+Download the latest binary for your platform from the [Releases](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/releases) page.
 
 ### Build from source
 
 Requires [Rust](https://rustup.rs/) (stable toolchain) and Git.
 
 ```bash
-git clone https://github.com/BinaryAbyss-Studios/NetVitals-rs.git
-cd NetVitals-rs
+git clone https://github.com/BinaryAbyss-Studios/AbyssSonar-rs.git
+cd AbyssSonar-rs
 cargo build --release
 ```
 
-The compiled binary will be at `target/release/NetVitals-rs`.
+The compiled binary will be at `target/release/AbyssSonar-rs`.
 
 ### Install with Cargo
 
@@ -74,7 +74,7 @@ cargo install --path .
 Run the tool and choose an option from the menu:
 
 ```bash
-./target/release/NetVitals
+./target/release/AbyssSonar
 ```
 
 Enter the number of the tool you want, then follow the prompts.
@@ -85,7 +85,7 @@ e
 
 ## Responsible Use
 
-NetVitals is intended for learning, diagnostics, and **authorized** security testing. Only use it against systems, networks and accounts you own or have explicit permission to assess. You are responsible for following the laws and policies that apply to you.
+AbyssSonar is intended for learning, diagnostics, and **authorized** security testing. Only use it against systems, networks and accounts you own or have explicit permission to assess. You are responsible for following the laws and policies that apply to you.
 
 ---
 

@@ -38,7 +38,7 @@ pub fn more_options(){
         io::stdin().read_line(&mut input).expect("Failed to read");
         let input = input.trim();
         match input{
-            "1" => println!("Website: https://github.com/BinaryAbyss-Studios/NetVitals-rs"),
+            "1" => println!("Website: https://github.com/BinaryAbyss-Studios/AbyssSonar-rs"),
             "2" => println!("Website: https://lobby.binaryabyssstudios.workers.dev/"),
             "3" => {
                 println!("Returning..");

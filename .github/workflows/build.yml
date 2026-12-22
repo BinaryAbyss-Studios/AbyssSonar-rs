@@ -17,23 +17,23 @@ jobs:
         include:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
-            bin: NetVitals-x86_64-linux-rs
-            source: NetVitals-rs
+            bin: AbyssSonar-x86_64-linux-rs
+            source: AbyssSonar-rs
 
           - os: macos-latest
             target: aarch64-apple-darwin
-            bin: NetVitals-aarch64-apple-rs
-            source: NetVitals-rs
+            bin: AbyssSonar-aarch64-apple-rs
+            source: AbyssSonar-rs
 
           - os: macos-latest
             target: x86_64-apple-darwin
-            bin: NetVitals-x86_64-apple-rs
-            source: NetVitals-rs
+            bin: AbyssSonar-x86_64-apple-rs
+            source: AbyssSonar-rs
 
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            bin: NetVitals-x86_64-windows-rs.exe
-            source: NetVitals-rs.exe
+            bin: AbyssSonar-x86_64-windows-rs.exe
+            source: AbyssSonar-rs.exe
 
     runs-on: ${{ matrix.os }}
 
@@ -63,6 +63,6 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: netvitals-${{ matrix.target }}
+          name: AbyssSonar-${{ matrix.target }}
           path: target/${{ matrix.target }}/release/${{ matrix.bin }}
           retention-days: 30
