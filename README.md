@@ -7,7 +7,7 @@
 **A fast, lightweight network discovery toolkit for your terminal, written in Rust.**
 
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?logo=rust&labelColor=101418)](https://www.rust-lang.org/)
-[![Release](https://img.shields.io/badge/release-1.7.3.4-96f1f1?labelColor=101418&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/releases)
+[![Release](https://img.shields.io/badge/release-0.4.0-96f1f1?labelColor=101418&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/releases)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-8A2BE2)](https://github.com/BinaryAbyss-Studios/NetVitals-CLI/releases)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
 [![Discord](https://img.shields.io/badge/discord_server-96f1f1?labelColor=101418&logo=discord&logoColor=white)](https://discord.gg/A2HGSGVhey)
