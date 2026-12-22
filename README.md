@@ -33,7 +33,7 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 | **Whois Lookup**         | Fetch website information and data from publicly databases                    |
 | **Subdomain Enumerator** | Discover subdomains for a target domain.                                      |
 | **Sniffer**              | Capture and inspect network traffic on your machine.                          |
-| **Port scanner**         | Scan & Sees the target ports and searches for a open one,                     |
+| **Port scanner**         | Scan the target ports and looks for vulnerabilities                           |
 | **IP intelligence**      | all on one osint tool are used to identify ip/domains/url and dig through them|
 
 ## Network Utilities 🧰
@@ -47,7 +47,7 @@ NetVitals bundles everyday reconnaissance and diagnostics tools into a single bi
 
 ### Prebuilt binaries
 
-Download the latest binary for your platform from the [Releases](https://github.com/YOUR_USERNAME/netvitals-rs/releases) page.
+Download the latest binary for your platform from the [Releases](https://github.com/BinaryAbyss-Studios/NetVitals-rs/releases) page.
 
 ### Build from source
 
