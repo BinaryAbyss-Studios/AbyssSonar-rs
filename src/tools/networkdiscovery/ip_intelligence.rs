@@ -7,11 +7,7 @@ use std::thread;
 use std::time::Duration;
 use std::sync::{Mutex, mpsc};
 
-use crate::tools::{subdomainenumerator};
-use crate::tools::port_sccanner::is_open;
-use crate::tools::iplookup::getdata;
-use crate::tools::urllookup::resolve_domain;
-use crate::tools::whoislookup::get_domain;
+use super::{subdomainenumerator, port_sccanner::is_open, iplookup::getdata, urllookup::resolve_domain, whoislookup::get_domain};
 use crate::ui::log;
 
 struct Target {

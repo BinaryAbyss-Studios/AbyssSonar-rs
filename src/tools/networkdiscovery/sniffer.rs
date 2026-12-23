@@ -1,6 +1,10 @@
 use crate::state::{IN_TOOL, STOP};
+use crate::ui::log;
 use etherparse::{NetSlice, SlicedPacket, TransportSlice};
 use std::sync::atomic::Ordering;
+use std::fs;
+use std::io::Write;
+const PATH: &str = "capture.txt";
 
 /// Turn a parsed packet into one printable line.
 fn summarize(parsed: SlicedPacket<'_>) -> Option<String> {
@@ -57,6 +61,9 @@ fn capture() -> Result<(), String> {
     use std::io::{self, ErrorKind};
 
     unsafe {
+        use std::fs::OpenOptions;
+
+
         let proto = (libc::ETH_P_ALL as u16).to_be() as libc::c_int;
         let fd = libc::socket(libc::AF_PACKET, libc::SOCK_RAW, proto);
         if fd < 0 {
@@ -79,6 +86,16 @@ fn capture() -> Result<(), String> {
             std::mem::size_of::<libc::timeval>() as libc::socklen_t,
         );
 
+        if !fs::exists(PATH).unwrap(){
+            let _ = fs::File::create(PATH);
+            println!("{} capture.txt has been created", log("INFO"))
+        }
+        let mut file = OpenOptions::new()
+                    .append(true)
+                    .create(true)
+                    .open(PATH)
+                    .unwrap();
+        file.write_all("NEW CAPTURE RECORD---\n".as_bytes()).unwrap();
         let mut buf = vec![0u8; 65535];
         while !STOP.load(Ordering::SeqCst) {
             let n = libc::recv(fd, buf.as_mut_ptr() as *mut libc::c_void, buf.len(), 0);
@@ -96,6 +113,8 @@ fn capture() -> Result<(), String> {
             }
             if let Some(line) = describe_ethernet(&buf[..n as usize]) {
                 println!("{line}");
+                let formatted_line = format!("{} \n", line);
+                file.write_all(formatted_line.as_bytes()).unwrap();
             }
         }
         libc::close(fd);

@@ -72,7 +72,7 @@ fn main() {
                 io::stdin().read_line(&mut ip).expect("Failed to read");
                 let ip = ip.trim();
                 if !ip.is_empty(){
-                    tools::iplookup::getdata(ip);
+                    tools::networkdiscovery::iplookup::getdata(ip);
                 } else {
                     println!("{} {}", ui::log("INFO") ,"Cannot enter air.")
                 }
@@ -84,8 +84,8 @@ fn main() {
                 io::stdin().read_line(&mut domain).expect("Failed to read");
                 let domain = domain.trim();
                 if !domain.is_empty(){
-                    let resolved_domain = tools::urllookup::resolve_domain(domain);
-                    tools::iplookup::getdata(&resolved_domain.to_string());
+                    let resolved_domain = tools::networkdiscovery::urllookup::resolve_domain(domain);
+                    tools::networkdiscovery::iplookup::getdata(&resolved_domain.to_string());
                 }
                 else{
                     println!("{} {}", ui::log("INFO") ,"Cannot enter empty url.")
@@ -105,7 +105,7 @@ fn main() {
                     io::stdin().read_line(&mut token).expect("Failed to read");
                     let token = token.trim();
                     if !token.is_empty(){
-                        tools::discordidlookup::get_user(id, token);
+                        tools::networkdiscovery::discordidlookup::get_user(id, token);
                     }
                     else {
                         println!("{} {}", ui::log("INFO") ,"Cannot enter empty token.");
@@ -116,24 +116,29 @@ fn main() {
                 }
             }
             "4" => {
-                print!("Domain/Url~# ");
+                print!("DOMAIN/URL~# ");
                 io::stdout().flush().expect("Failed to flush");
                 let mut domain = String::new();
                 io::stdin().read_line(&mut domain).expect("Failed to read");
                 let domain = domain.trim();
                 if !domain.is_empty(){
-                    tools::whoislookup::get_domain(domain);
+                    tools::networkdiscovery::whoislookup::get_domain(domain);
                 }
                 else{
                     println!("{} Cannot enter empty domain.", ui::log("INFO"));
                 }
             }
             "5" => {
-                print!("Domain/Url~# ");
+                print!("DOMAIN/URL~# ");
                 io::stdout().flush().expect("Failed to flush");
                 let mut domain = String::new();
                 io::stdin().read_line(&mut domain).expect("Failed to read");
                 let domain = domain.trim();
+                let domain = domain
+                    .strip_prefix("https://")
+                    .or_else(|| domain.strip_prefix("http://"))
+                    .unwrap_or(domain);
+
                 if !domain.is_empty(){
                     print!("wordlist path/[enter for default built-in wordlist]~# ");
                     io::stdout().flush().expect("Failed to flush");
@@ -145,14 +150,14 @@ fn main() {
                         match Path::new(path).try_exists(){
                             Ok(true) => {
                                 println!("Found wordlist.");
-                                tools::subdomainenumerator::load_domains(domain, path);
+                                tools::networkdiscovery::subdomainenumerator::load_domains(domain, path);
                             },
                             Ok(false) => println!("Dosen't Exist."),
                             Err(e) => println!("Could'nt check: {}", e),
                         }
                     }
                     else{
-                        tools::subdomainenumerator::load_domains(domain, "");
+                        tools::networkdiscovery::subdomainenumerator::load_domains(domain, "");
                     }
 
                 }
@@ -166,19 +171,19 @@ fn main() {
                     continue;
                 }
                 println!("{} {}", ui::log("INFO") ,"Starting Sniffing.");
-                tools::sniffer::view_packets();
+                tools::networkdiscovery::sniffer::view_packets();
             }
             "7" => {
-                tools::port_sccanner::main();
+                tools::networkdiscovery::port_sccanner::main();
             } 
             "8" => {
-                tools::ip_intelligence::main();
+                tools::networkdiscovery::ip_intelligence::main();
             }
             "9" => {
-                tools::passwordgenerator::main();
+                tools::networkutilities::passwordgenerator::main();
             }
             "10" => {
-                tools::hotspot::main();
+                tools::networkutilities::hotspot::main();
             }
             "quit" => {
                 println!("{} {}", ui::log("INFO"),"Bye.");

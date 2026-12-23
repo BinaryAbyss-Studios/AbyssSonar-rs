@@ -1,10 +1,2 @@
-pub mod iplookup;
-pub mod urllookup;
-pub mod discordidlookup;
-pub mod sniffer;
-pub mod subdomainenumerator;
-pub mod whoislookup;
-pub mod port_sccanner;
-pub mod passwordgenerator;
-pub mod hotspot;
-pub mod ip_intelligence;
+pub mod networkdiscovery;
+pub mod networkutilities;

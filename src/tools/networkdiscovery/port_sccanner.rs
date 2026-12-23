@@ -15,7 +15,7 @@ pub fn is_open(addr: SocketAddr) -> bool {
 
 fn get_ip() -> IpAddr {
     loop {
-        print!("Enter IpAddress~# ");
+        print!("IpAddress~# ");
         io::stdout().flush().expect("Failed to flush");
 
         let mut input = String::new();
