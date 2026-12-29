@@ -121,6 +121,11 @@ fn main() {
                 let mut domain = String::new();
                 io::stdin().read_line(&mut domain).expect("Failed to read");
                 let domain = domain.trim();
+                let domain = domain
+                    .strip_prefix("https://")
+                    .or_else(|| domain.strip_prefix("http://"))
+                    .unwrap_or(domain);
+
                 if !domain.is_empty(){
                     tools::networkdiscovery::whoislookup::get_domain(domain);
                 }
@@ -179,11 +184,46 @@ fn main() {
             "8" => {
                 tools::networkdiscovery::ip_intelligence::main();
             }
-            "9" => {
+            "9" =>{
+                print!("URL (e.g, https://github.com)~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut url = String::new();
+                io::stdin().read_line(&mut url).expect("Failed to read");
+                let url = url.trim();
+
+                if url.is_empty(){
+                    println!("{} cannot enter emptu url", ui::log("WARN"));
+                    continue;
+                }
+                if !url.contains("https://") && !url.contains("http://"){
+                    println!("{} Url should contain http:// or https://", ui::log("WARN"));
+                }
+                tools::networkanalysis::httpresponseinspector::main(&url);
+            }   
+            "10" => {
                 tools::networkutilities::passwordgenerator::main();
             }
-            "10" => {
+            "11" => {
                 tools::networkutilities::hotspot::main();
+            }
+            "12" => {
+                print!("generate limits (e.g, 300)~# ");
+                io::stdout().flush().expect("Failed to flush");
+                let mut input = String::new();
+                io::stdin().read_line(&mut input).expect("Failed to read line");
+                let input = input.trim();
+
+                if input.is_empty(){
+                    println!("{} cannot enter empty limit", ui::log("WARN"));
+                    continue;
+                }
+
+                if input.chars().any(|c| c.is_alphabetic()){
+                    println!("{} enter a valid number", ui::log("FAILED"));
+                    continue;
+                }
+
+                tools::networkutilities::randomipgenerator::generate(input.parse().expect("Failed to parse input."));
             }
             "quit" => {
                 println!("{} {}", ui::log("INFO"),"Bye.");

@@ -1,9 +1,9 @@
 ╭─────────────────╮          ╭──────────────────╮           ╭───────────────────╮
 |Network Discovery| -- </> --| Network Analysis | -- </> -- | Network Utilities |   
 ╰─────────────────╯          ╰──────────────────╯           ╰───────────────────╯
-[1] ip lookup                                                 [9] Passowrd Generator
-[2] url lookup                                                [10] Hotspot
-[3] discord id lookup
+[1] ip lookup                [9] http response inspector      [10] Passowrd generator
+[2] url lookup                                                [11] Hotspot
+[3] discord id lookup                                         [12] Random ip generator
 [4] whois lookup
 [5] Subdomain Enumerator
 [6] sniffer

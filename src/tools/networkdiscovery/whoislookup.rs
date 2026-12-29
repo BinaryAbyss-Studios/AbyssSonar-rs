@@ -44,8 +44,6 @@ impl From<std::io::Error> for WhoisError {
         WhoisError::Io(e)
     }
 }
-
-// ---------- result type (replaces the Python dict) ----------
 #[derive(Debug)]
 struct WhoisInfo {
     domain_name: Option<String>,
