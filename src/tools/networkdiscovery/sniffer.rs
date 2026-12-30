@@ -107,7 +107,7 @@ fn capture() -> Result<(), String> {
                     }
                     _ => {
                         libc::close(fd);
-                        return Err(format!("Capture failed: {err}"));
+                        return Err(format!("{} Capture failed: {err}", log("FAILED")));
                     }
                 }
             }
@@ -161,15 +161,15 @@ fn capture() -> Result<(), String> {
         let probe = UdpSocket::bind("0.0.0.0:0").map_err(|e| e.to_string())?;
         probe
             .connect("8.8.8.8:80")
-            .map_err(|_| "No active IPv4 network connection found.".to_string())?;
+            .map_err(|_| format!("{} No active IPv4 network connection found.", log("WARN")))?;
         match probe.local_addr().map_err(|e| e.to_string())?.ip() {
             IpAddr::V4(ip) => ip,
-            _ => return Err("No IPv4 address found on the main adapter.".to_string()),
+            _ => return Err(format!("{} No IPv4 address found on the main adapter.", log("FAILED"))),
         }
     };
 
     let sock = Socket::new(Domain::IPV4, Type::RAW, Some(Protocol::from(0)))
-        .map_err(|e| format!("Could not open a raw socket: {e}\nRun this in an Administrator terminal."))?;
+        .map_err(|e| format!("{} Could not open a raw socket: {e}\n{} Run this in an Administrator terminal.", log("FAILED"), log("INFO")))?;
     sock.bind(&SockAddr::from(SocketAddrV4::new(local_ip, 0)))
         .map_err(|e| format!("Could not bind to {local_ip}: {e}"))?;
     sock.set_read_timeout(Some(Duration::from_millis(500)))
@@ -193,8 +193,10 @@ fn capture() -> Result<(), String> {
     };
     if rc != 0 {
         return Err(format!(
-            "Could not enable packet capture: {}\nRun this in an Administrator terminal.",
-            std::io::Error::last_os_error()
+            "{} Could not enable packet capture: {}\n{} Run this in an Administrator terminal.",
+            log("FAILED"),
+            std::io::Error::last_os_error(),
+            log("INFO"),
         ));
     }
 
@@ -215,7 +217,7 @@ fn capture() -> Result<(), String> {
             {
                 continue
             }
-            Err(e) => return Err(format!("Capture failed: {e}")),
+            Err(e) => return Err(format!("{} Capture failed: {e}", log("FAILED"))),
         }
     }
     Ok(())
@@ -237,7 +239,7 @@ fn capture() -> Result<(), String> {
         .snaplen(65535)
         .timeout(500)
         .open()
-        .map_err(|e| format!("Could not start capture: {e}\nRun with sudo."))?;
+        .map_err(|e| format!("{} Could not start capture: {e}\nRun with sudo.", log("FAILED")))?;
 
     while !STOP.load(Ordering::SeqCst) {
         match cap.next_packet() {

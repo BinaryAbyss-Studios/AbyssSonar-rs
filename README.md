@@ -9,7 +9,7 @@
 [![Rust](https://img.shields.io/badge/Rust-stable-orange?logo=rust&labelColor=101418)](https://www.rust-lang.org/)
 [![Release](https://img.shields.io/badge/release-0.6.0-96f1f1?labelColor=101418&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/releases)
 [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-8A2BE2)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/releases)
-[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 [![Discord](https://img.shields.io/badge/discord_server-96f1f1?labelColor=101418&logo=discord&logoColor=white)](https://discord.gg/A2HGSGVhey)
 [![Last Commit](https://img.shields.io/github/last-commit/BinaryAbyss-Studios/AbyssSonar-rs?label=last%20commit&labelColor=101418&color=9ccbfb&logo=git&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/BinaryAbyss-Studios/AbyssSonar-rs?label=repo%20size&labelColor=101418&color=d3bfe6&logo=github&logoColor=white)](https://github.com/BinaryAbyss-Studios/AbyssSonar-rs)
